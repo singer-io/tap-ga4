@@ -137,6 +137,14 @@ def generate_metadata(schema, dimensions, metrics, invalid_metrics, field_exclus
         mdata = metadata.write(mdata, ("properties", metric), "tap-ga4.api-field-names", invalid_metrics[metric].api_name)
         mdata = metadata.write(mdata, ("properties", metric), "inclusion", "unsupported")
 
+    selection_constraints = {"limits": {"behavior": {"DIMENSION": 9, "METRIC": 10}}}
+    # Premade reports are a curated field set known not to conflict with itself; only
+    # custom reports (which expose the full GA4 field catalog) can have real conflicts.
+    has_field_exclusions = not is_premade and any(field_exclusions[field] for field in list(dimensions) + list(metrics))
+    if has_field_exclusions:
+        selection_constraints["disable-select-all-fields"] = True
+    mdata = metadata.write(mdata, (), "selection-constraints", selection_constraints)
+
     return mdata
 
 
