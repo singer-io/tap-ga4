@@ -108,6 +108,9 @@ def generate_metadata(schema, dimensions, metrics, invalid_metrics, field_exclus
     mdata = metadata.get_standard_metadata(schema=schema, key_properties=["_sdc_record_hash"], valid_replication_keys=["date"],
                                            replication_method="INCREMENTAL")
     mdata = metadata.to_map(mdata)
+    mdata = metadata.write(mdata, (), "selection-constraints",
+                           {"limits": {"behavior": {"DIMENSION": 9, "METRIC": 10}},
+                            "disable-select-all-fields": True})
     mdata = reduce(lambda mdata, field_name: metadata.write(mdata, ("properties", field_name), "inclusion", "automatic"),
                    ["_sdc_record_hash", "property_id", "account_id", "date"],
                    mdata)
