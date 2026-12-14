@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.4.1
+  * Add a top-level `selection-constraints` metadata entry (`disable-select-all-fields: true` plus a `limits.behavior` cap of 9 dimensions / 10 metrics) to every report stream, moving the GA4 selection-limit behavior out of stitch-menagerie-service's hardcoded config and into the tap's own catalog metadata.
+
 ## v0.4.0
   * Handle 400 InvalidArgument during checkCompatibility [#126](https://github.com/singer-io/tap-ga4/pull/126)
   * Bump requests from 2.32.4 to 2.33.0 [#127](https://github.com/singer-io/tap-ga4/pull/127)
