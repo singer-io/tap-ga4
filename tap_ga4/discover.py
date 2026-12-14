@@ -142,8 +142,7 @@ def generate_metadata(schema, dimensions, metrics, invalid_metrics, field_exclus
     # Premade reports are a curated field set known not to conflict with itself; only
     # custom reports (which expose the full GA4 field catalog) can have real conflicts.
     has_field_exclusions = not is_premade and any(field_exclusions[field] for field in list(dimensions) + list(metrics))
-    # Selecting every dimension/metric field would itself exceed the behavior limits,
-    # regardless of premade vs. custom -- a report's own field count is never a false positive.
+    # Selecting every dimension/metric field would itself exceed the behavior limits
     exceeds_behavior_limits = len(dimensions) > behavior_limits["DIMENSION"] or len(metrics) > behavior_limits["METRIC"]
     if has_field_exclusions or exceeds_behavior_limits:
         selection_constraints["disable-select-all-fields"] = True
