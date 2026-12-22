@@ -18,7 +18,7 @@ class GA4SyncCanaryTest(SyncCanaryTest, GA4Base):
         excluded_streams = {"conversions_report", "in_app_purchases"}
         # Update excluded_streams when this JIRA is completed
         assert self.SAC_32926_STATUS != "done", (
-            "Update excluded_streams base on SAC-32926 findings")
+            "Update excluded_streams based on SAC-32926 findings")
         return self.expected_stream_names().difference(excluded_streams)
 
 
